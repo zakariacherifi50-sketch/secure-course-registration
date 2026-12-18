@@ -122,6 +122,8 @@ Testing combined automated and manual techniques (docs/05 §1).
 
 Ethics: only local or CI-ephemeral instances with synthetic accounts were tested.
 
+**The complete catalogue of every security test follows in §8.A**: 65 automated tests (ST-01 to ST-65), 10 scanning tools (SC-01 to SC-10) and 11 manual tests (MT-01 to MT-11). For each test it gives what the test proves, the requirement and threat it covers, and the result.
+
 ## 9. Vulnerabilities identified
 | ID | Title | Source | Severity | Classification |
 |---|---|---|---|---|

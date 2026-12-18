@@ -10,7 +10,7 @@ Course project for **Secure Software Development** (WSB University). A Flask web
 | D2 Security requirements | [docs/02_security_requirements.md](docs/02_security_requirements.md) |
 | D3 Architecture + threat model | [docs/03_architecture.md](docs/03_architecture.md), [docs/04_threat_model.md](docs/04_threat_model.md) |
 | D4 Implementation | `app/`, `tests/`, git history, this README |
-| D5 Security testing portfolio | [docs/05_security_testing.md](docs/05_security_testing.md), `evidence/` |
+| D5 Security testing portfolio | [docs/05_security_testing.md](docs/05_security_testing.md), [docs/06_security_test_catalogue.md](docs/06_security_test_catalogue.md) (every test), `evidence/` |
 | D6 Supply chain + CI/CD | [docs/07_supply_chain.md](docs/07_supply_chain.md), [docs/08_cicd_deployment.md](docs/08_cicd_deployment.md), `sbom.cdx.json`, `.github/workflows/security-ci.yml` |
 | D7 Final assurance report | [docs/FINAL_REPORT.md](docs/FINAL_REPORT.md) |
 | AI-use disclosure | [docs/09_ai_disclosure.md](docs/09_ai_disclosure.md) |
