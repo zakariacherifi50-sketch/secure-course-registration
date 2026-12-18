@@ -1,0 +1,4 @@
+[1] victim enrolled, enrollment id = 1
+[2] attacker POST /enrollments/1/drop -> HTTP 302
+[3] victim enrollment still exists: False
+RESULT: VULNERABLE (IDOR)

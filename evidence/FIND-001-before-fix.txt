@@ -1,0 +1,15 @@
+        post(client, "/courses/1/enroll")
+        eid = query(app, "SELECT id FROM enrollments")[0]["id"]
+        t = app.test_client()
+        login(t, "teacher1")
+        post(t, f"/teach/enrollments/{eid}/grade", {"grade": "2.0"})
+>       assert post(client, f"/enrollments/{eid}/drop").status_code == 404
+E       AssertionError: assert 302 == 404
+E        +  where 302 = <WrapperTestResponse streamed [302 FOUND]>.status_code
+E        +    where <WrapperTestResponse streamed [302 FOUND]> = post(<FlaskClient <Flask 'app'>>, '/enrollments/1/drop')
+
+tests/test_authz.py:81: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_authz.py::test_student_cannot_drop_another_students_enrollment
+FAILED tests/test_authz.py::test_cannot_drop_after_grade - AssertionError: as...
+2 failed, 22 passed in 4.09s
