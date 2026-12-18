@@ -102,3 +102,15 @@ def test_authz_denial_is_logged(client, app):
     login(client, "student1")
     client.get("/admin/users")
     assert query(app, "SELECT * FROM audit_log WHERE event='authz.denied'")
+
+
+def test_gunicorn_server_header_is_hidden():
+    # Regression test for FIND-004 (server software disclosure)
+    import runpy
+    import gunicorn
+    original = gunicorn.SERVER
+    try:
+        runpy.run_path("gunicorn.conf.py")
+        assert "gunicorn" not in gunicorn.SERVER.lower()
+    finally:
+        gunicorn.SERVER = original
