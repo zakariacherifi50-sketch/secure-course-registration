@@ -57,7 +57,9 @@ jobs:
           bandit -r app -f json -o reports/bandit.json || true
           bandit -r app --severity-level medium
       - name: Semgrep (project rules + community Python and Flask rules; fails on findings)
-        run: semgrep scan --metrics=off --config .semgrep/ --config p/python --config p/flask --error --json --output reports/semgrep.json app && semgrep scan --metrics=off --config .semgrep/ --config p/python --config p/flask --error app
+        run: |
+          semgrep scan --metrics=off --config .semgrep/ --config p/python --config p/flask --json --output reports/semgrep.json app || true
+          semgrep scan --metrics=off --config .semgrep/ --config p/python --config p/flask --error app
       - uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882 # v4.4.3
         if: always()
         with: { name: sast-reports, path: reports/, retention-days: 90 }

@@ -11,7 +11,14 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /srv/crs
 COPY requirements.txt .
-RUN pip install --require-hashes -r requirements.txt \
+# FIND-010: apply Debian security updates; then remove pip/setuptools/wheel from the
+# runtime image (their vendored msgpack/urllib3/setuptools carried HIGH CVEs and the
+# app never needs an installer at runtime -> smaller attack surface)
+RUN apt-get update \
+ && apt-get upgrade -y --no-install-recommends \
+ && rm -rf /var/lib/apt/lists/* \
+ && pip install --require-hashes -r requirements.txt \
+ && python -m pip uninstall -y pip setuptools wheel \
  && groupadd --system crs && useradd --system --gid crs --no-create-home --shell /usr/sbin/nologin crs \
  && mkdir -p /data && chown crs:crs /data
 

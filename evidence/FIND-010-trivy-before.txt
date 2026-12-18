@@ -1,0 +1,107 @@
+2026-12-18T11:16:14Z	WARN	Recommend using Trivy to generate SBOMs
+2026-12-18T11:16:14Z	INFO	Detected OS	family="debian" version="12.15"
+2026-12-18T11:16:14Z	INFO	[debian] Detecting vulnerabilities...	os_version="12" pkg_num=97
+2026-12-18T11:16:14Z	INFO	Number of language-specific files	num=1
+2026-12-18T11:16:14Z	INFO	[python-pkg] Detecting vulnerabilities...
+2026-12-18T11:16:14Z	WARN	Using severities from other vendors for some vulnerabilities. Read https://aquasecurity.github.io/trivy/v0.58/docs/scanner/vulnerability#severity-selection for details.
+crs:a4e55c618100d05ea095cc8d03f1462dd6074f77 (debian 12.15)
+===========================================================
+Total: 18 (HIGH: 18, CRITICAL: 0)
+┌────────────────────┬─────────────────┬──────────┬────────┬────────────────────────┬──────────────────────────┬──────────────────────────────────────────────────────────┐
+│      Library       │  Vulnerability  │ Severity │ Status │   Installed Version    │      Fixed Version       │                          Title                           │
+├────────────────────┼─────────────────┼──────────┼────────┼────────────────────────┼──────────────────────────┼──────────────────────────────────────────────────────────┤
+│ bsdutils           │ CVE-2026-53613  │ HIGH     │ fixed  │ 1:2.38.1-5+deb12u3     │ 2.38.1-5+deb12u4         │ util-linux: TOCTOU in the mount program via ancestor     │
+│                    │                 │          │        │                        │                          │ directory swap on target...                              │
+│                    │                 │          │        │                        │                          │ https://avd.aquasec.com/nvd/cve-2026-53613               │
+├────────────────────┤                 │          │        ├────────────────────────┤                          │                                                          │
+│ libblkid1          │                 │          │        │ 2.38.1-5+deb12u3       │                          │                                                          │
+│                    │                 │          │        │                        │                          │                                                          │
+│                    │                 │          │        │                        │                          │                                                          │
+├────────────────────┼─────────────────┤          │        ├────────────────────────┼──────────────────────────┼──────────────────────────────────────────────────────────┤
+│ libc-bin           │ CVE-2026-136270 │          │        │ 2.36-9+deb12u14        │ 2.36-9+deb12u15          │ glibc: Privilege escalation in AT_SECURE programs using  │
+│                    │                 │          │        │                        │                          │ OUTPUT_CHARSET environment variable                      │
+│                    │                 │          │        │                        │                          │ https://avd.aquasec.com/nvd/cve-2026-136270              │
+├────────────────────┤                 │          │        │                        │                          │                                                          │
+│ libc6              │                 │          │        │                        │                          │                                                          │
+│                    │                 │          │        │                        │                          │                                                          │
+│                    │                 │          │        │                        │                          │                                                          │
+├────────────────────┼─────────────────┤          │        ├────────────────────────┼──────────────────────────┼──────────────────────────────────────────────────────────┤
+│ libmount1          │ CVE-2026-53613  │          │        │ 2.38.1-5+deb12u3       │ 2.38.1-5+deb12u4         │ util-linux: TOCTOU in the mount program via ancestor     │
+│                    │                 │          │        │                        │                          │ directory swap on target...                              │
+│                    │                 │          │        │                        │                          │ https://avd.aquasec.com/nvd/cve-2026-53613               │
+├────────────────────┼─────────────────┤          │        ├────────────────────────┼──────────────────────────┼──────────────────────────────────────────────────────────┤
+│ libpam-modules     │ CVE-2025-6020   │          │        │ 1.5.2-6+deb12u2        │ 1.5.2-6+deb12u3          │ linux-pam: Linux-pam directory Traversal                 │
+│                    │                 │          │        │                        │                          │ https://avd.aquasec.com/nvd/cve-2025-6020                │
+├────────────────────┤                 │          │        │                        │                          │                                                          │
+│ libpam-modules-bin │                 │          │        │                        │                          │                                                          │
+│                    │                 │          │        │                        │                          │                                                          │
+├────────────────────┤                 │          │        │                        │                          │                                                          │
+│ libpam-runtime     │                 │          │        │                        │                          │                                                          │
+│                    │                 │          │        │                        │                          │                                                          │
+├────────────────────┤                 │          │        │                        │                          │                                                          │
+│ libpam0g           │                 │          │        │                        │                          │                                                          │
+│                    │                 │          │        │                        │                          │                                                          │
+├────────────────────┼─────────────────┤          │        ├────────────────────────┼──────────────────────────┼──────────────────────────────────────────────────────────┤
+│ libsmartcols1      │ CVE-2026-53613  │          │        │ 2.38.1-5+deb12u3       │ 2.38.1-5+deb12u4         │ util-linux: TOCTOU in the mount program via ancestor     │
+│                    │                 │          │        │                        │                          │ directory swap on target...                              │
+│                    │                 │          │        │                        │                          │ https://avd.aquasec.com/nvd/cve-2026-53613               │
+├────────────────────┤                 │          │        │                        │                          │                                                          │
+│ libuuid1           │                 │          │        │                        │                          │                                                          │
+│                    │                 │          │        │                        │                          │                                                          │
+│                    │                 │          │        │                        │                          │                                                          │
+├────────────────────┼─────────────────┤          │        ├────────────────────────┼──────────────────────────┼──────────────────────────────────────────────────────────┤
+│ libzstd1           │ CVE-2026-124851 │          │        │ 1.5.4+dfsg2-5          │ 1.5.4+dfsg2-5+deb12u1    │ zstd: Zstandard Information Disclosure via Uninitialized │
+│                    │                 │          │        │                        │                          │ Buffer                                                   │
+│                    │                 │          │        │                        │                          │ https://avd.aquasec.com/nvd/cve-2026-124851              │
+├────────────────────┼─────────────────┤          │        ├────────────────────────┼──────────────────────────┼──────────────────────────────────────────────────────────┤
+│ login              │ CVE-2026-150246 │          │        │ 1:4.13+dfsg1-1+deb12u2 │ 1:4.13.1+dfsg1-0+deb12u1 │ shadow-utils: shadow-utils: LPE via AccountsService and  │
+│                    │                 │          │        │                        │                          │ shadow-utils - Prefix symlink race to...                 │
+│                    │                 │          │        │                        │                          │ https://avd.aquasec.com/nvd/cve-2026-150246              │
+├────────────────────┼─────────────────┤          │        ├────────────────────────┼──────────────────────────┼──────────────────────────────────────────────────────────┤
+│ mount              │ CVE-2026-53613  │          │        │ 2.38.1-5+deb12u3       │ 2.38.1-5+deb12u4         │ util-linux: TOCTOU in the mount program via ancestor     │
+│                    │                 │          │        │                        │                          │ directory swap on target...                              │
+│                    │                 │          │        │                        │                          │ https://avd.aquasec.com/nvd/cve-2026-53613               │
+├────────────────────┼─────────────────┤          │        ├────────────────────────┼──────────────────────────┼──────────────────────────────────────────────────────────┤
+│ passwd             │ CVE-2026-150246 │          │        │ 1:4.13+dfsg1-1+deb12u2 │ 1:4.13.1+dfsg1-0+deb12u1 │ shadow-utils: shadow-utils: LPE via AccountsService and  │
+│                    │                 │          │        │                        │                          │ shadow-utils - Prefix symlink race to...                 │
+│                    │                 │          │        │                        │                          │ https://avd.aquasec.com/nvd/cve-2026-150246              │
+├────────────────────┼─────────────────┤          │        ├────────────────────────┼──────────────────────────┼──────────────────────────────────────────────────────────┤
+│ util-linux         │ CVE-2026-53613  │          │        │ 2.38.1-5+deb12u3       │ 2.38.1-5+deb12u4         │ util-linux: TOCTOU in the mount program via ancestor     │
+│                    │                 │          │        │                        │                          │ directory swap on target...                              │
+│                    │                 │          │        │                        │                          │ https://avd.aquasec.com/nvd/cve-2026-53613               │
+├────────────────────┤                 │          │        │                        │                          │                                                          │
+│ util-linux-extra   │                 │          │        │                        │                          │                                                          │
+│                    │                 │          │        │                        │                          │                                                          │
+│                    │                 │          │        │                        │                          │                                                          │
+├────────────────────┼─────────────────┤          │        ├────────────────────────┼──────────────────────────┼──────────────────────────────────────────────────────────┤
+│ zlib1g             │ CVE-2026-85091  │          │        │ 1:1.2.13.dfsg-1        │ 1:1.2.13.dfsg-1+deb12u1  │ zlib: zlib: Heap buffer overflow in gz_vacate() allows   │
+│                    │                 │          │        │                        │                          │ arbitrary code execution                                 │
+│                    │                 │          │        │                        │                          │ https://avd.aquasec.com/nvd/cve-2026-85091               │
+└────────────────────┴─────────────────┴──────────┴────────┴────────────────────────┴──────────────────────────┴──────────────────────────────────────────────────────────┘
+Python (python-pkg)
+===================
+Total: 5 (HIGH: 5, CRITICAL: 0)
+┌────────────┬─────────────────────┬──────────┬────────┬───────────────────┬───────────────┬────────────────────────────────────────────────────────────┐
+│  Library   │    Vulnerability    │ Severity │ Status │ Installed Version │ Fixed Version │                           Title                            │
+├────────────┼─────────────────────┼──────────┼────────┼───────────────────┼───────────────┼────────────────────────────────────────────────────────────┤
+│ msgpack    │ CVE-2026-114613     │ HIGH     │ fixed  │ 1.1.2             │ 1.2.3         │ msgpack: msgpack: Denial of Service via memory leak during │
+│            │                     │          │        │                   │               │ map deserialization                                        │
+│            │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-114613                │
+│            ├─────────────────────┤          │        │                   ├───────────────┼────────────────────────────────────────────────────────────┤
+│            │ GHSA-6v7p-g79w-8964 │          │        │                   │ 1.2.1         │ MessagePack for Python: Out-of-bounds read / crash on      │
+│            │                     │          │        │                   │               │ Unpacker reuse after a...                                  │
+│            │                     │          │        │                   │               │ https://github.com/advisories/GHSA-6v7p-g79w-8964          │
+├────────────┼─────────────────────┤          │        ├───────────────────┼───────────────┼────────────────────────────────────────────────────────────┤
+│ setuptools │ CVE-2025-47273      │          │        │ 70.3.0            │ 78.1.1        │ setuptools: Path Traversal Vulnerability in setuptools     │
+│            │                     │          │        │                   │               │ PackageIndex                                               │
+│            │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2025-47273                 │
+├────────────┼─────────────────────┤          │        ├───────────────────┼───────────────┼────────────────────────────────────────────────────────────┤
+│ urllib3    │ CVE-2026-97687      │          │        │ 2.7.0             │ 2.8.0         │ urllib3: urllib3: Traffic interception via HTTPS proxy TLS │
+│            │                     │          │        │                   │               │ configuration override                                     │
+│            │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-97687                 │
+│            ├─────────────────────┤          │        │                   │               ├────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-97689      │          │        │                   │               │ urllib3: urllib3: Denial of Service via unbounded memory   │
+│            │                     │          │        │                   │               │ allocation in chunk parser...                              │
+│            │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-97689                 │
+└────────────┴─────────────────────┴──────────┴────────┴───────────────────┴───────────────┴────────────────────────────────────────────────────────────┘
+##[error]Process completed with exit code 1.
