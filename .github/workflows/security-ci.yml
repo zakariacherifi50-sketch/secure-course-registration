@@ -140,7 +140,7 @@ jobs:
           for i in $(seq 1 30); do curl -fsS http://localhost:8000/health && break; sleep 2; done
       - name: ZAP baseline (fails on FAIL-level alerts)
         run: |
-          mkdir -p reports && chmod 777 reports
+          mkdir -p reports && chmod 777 reports && chmod a+w .
           docker run --rm --network host -v "$PWD:/zap/wrk:rw" ghcr.io/zaproxy/zaproxy:2.15.0 \
             zap-baseline.py -t http://localhost:8000/login -c .zap-rules.tsv -r reports/zap.html -J reports/zap.json -I
       - uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882 # v4.4.3
