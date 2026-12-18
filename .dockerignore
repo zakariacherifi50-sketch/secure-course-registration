@@ -1,0 +1,12 @@
+.git
+.github
+tests
+docs
+evidence
+reports
+instance
+*.sqlite3
+.env
+__pycache__
+.pytest_cache
+.hypothesis

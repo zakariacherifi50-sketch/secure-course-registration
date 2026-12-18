@@ -1,0 +1,3 @@
+# Accepted / deferred container findings. Every entry MUST reference a decision in
+# docs/07_supply_chain.md and carry an expiry date for re-review.
+# Format:  CVE-ID    # DEP-xxx, expires YYYY-MM-DD, reason

@@ -1,0 +1,7 @@
+# Security-sensitive paths require review by the security lead
+/app/authz.py      @OWNER
+/app/auth.py       @OWNER
+/app/passwords.py  @OWNER
+/app/audit.py      @OWNER
+/.github/          @OWNER
+/Dockerfile        @OWNER
