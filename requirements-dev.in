@@ -4,3 +4,5 @@ hypothesis
 bandit
 pip-audit
 cyclonedx-bom
+# Windows-only transitive dependency of click/pytest/bandit (pinned so --require-hashes works on Windows)
+colorama
