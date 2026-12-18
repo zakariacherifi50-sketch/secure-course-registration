@@ -171,5 +171,5 @@ jobs:
           (cd dist && sha256sum * > SHA256SUMS)
       - uses: actions/attest-build-provenance@ef244123eb79f2f7a7e75d99086184180e6d0018 # v1.4.4
         with: { subject-path: "dist/*" }
-      - uses: softprops/action-gh-release@7b4da11513bf3f43f9999e90eabced41ab8bb048 # v2.2.0
+      - uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
         with: { files: "dist/*" }
