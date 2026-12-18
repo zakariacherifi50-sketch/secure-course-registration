@@ -27,6 +27,10 @@ docs/           all security documentation
 .semgrep/       project-specific SAST rules
 ```
 
+## Run locally on Windows (easiest)
+1. Double-click **`1_SETUP.bat`**: it creates a virtual environment, installs the hash-verified dependencies, creates SYNTHETIC demo users (passwords saved in `DEMO_PASSWORDS.txt`) and runs the 65 tests.
+2. Double-click **`2_START_DEMO.bat`**: it starts the platform and opens **http://127.0.0.1:5000**. Keep its window open while you use the platform.
+
 ## Run locally on Windows (PowerShell)
 Requires Python 3.12+ and Git.
 ```powershell
@@ -34,7 +38,7 @@ git clone https://github.com/<your-user>/secure-course-registration.git
 cd secure-course-registration
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install --require-hashes -r requirements.txt -r requirements-dev.txt
+python -m pip install --require-hashes -r requirements.txt -r requirements-dev.txt
 
 # run the tests
 python -m pytest -q

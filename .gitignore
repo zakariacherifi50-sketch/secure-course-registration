@@ -10,3 +10,5 @@ venv/
 reports/
 dist/
 build/
+setup_log.txt
+DEMO_PASSWORDS.txt
