@@ -2,7 +2,7 @@
 from flask import Blueprint, abort, flash, g, redirect, render_template, request, url_for
 
 from . import audit, validation
-from .authz import can_grade_enrollment, can_view_roster, public, roles
+from .authz import can_drop_enrollment, can_grade_enrollment, can_view_roster, public, roles
 from .db import get_db, utcnow
 
 bp = Blueprint("main", __name__)
@@ -90,9 +90,12 @@ def my_enrollments():
 def drop(enrollment_id: int):
     conn = get_db()
     enr = conn.execute("SELECT * FROM enrollments WHERE id = ?", (enrollment_id,)).fetchone()
-    if enr is None:
+    # Object-level authorization (fix for FIND-001 / IDOR). Same 404 for "not found"
+    # and "not yours" so identifiers of other students are not disclosed.
+    if enr is None or not can_drop_enrollment(g.user, enr):
+        audit.log_event("enrollment.drop", outcome="denied", target=f"enrollment:{enrollment_id}")
         abort(404)
-    conn.execute("DELETE FROM enrollments WHERE id = ?", (enrollment_id,))
+    conn.execute("DELETE FROM enrollments WHERE id = ? AND student_id = ?", (enrollment_id, g.user["id"]))
     conn.commit()
     audit.log_event("enrollment.drop", target=f"enrollment:{enrollment_id}")
     flash("Enrollment dropped.", "info")
