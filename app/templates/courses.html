@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block title %}Courses{% endblock %}
+{% block content %}
+<h1>Available courses</h1>
+<table>
+<tr><th>Code</th><th>Title</th><th>Teacher</th><th>Seats</th><th></th></tr>
+{% for c in courses %}
+<tr>
+  <td>{{ c.code }}</td><td>{{ c.title }}</td><td>{{ c.teacher }}</td>
+  <td>{{ c.enrolled }} / {{ c.capacity }}</td>
+  <td>
+  {% if c.mine %}Enrolled{% elif c.enrolled >= c.capacity %}Full{% else %}
+    <form method="post" action="{{ url_for('main.enroll', course_id=c.id) }}" class="inline">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit">Enroll</button>
+    </form>
+  {% endif %}
+  </td>
+</tr>
+{% else %}<tr><td colspan="5">No courses yet.</td></tr>{% endfor %}
+</table>
+{% endblock %}

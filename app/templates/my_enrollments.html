@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}My enrollments{% endblock %}
+{% block content %}
+<h1>My enrollments and grades</h1>
+<table>
+<tr><th>Code</th><th>Title</th><th>Grade</th><th>Enrolled</th><th></th></tr>
+{% for e in enrollments %}
+<tr>
+  <td>{{ e.code }}</td><td>{{ e.title }}</td><td>{{ e.grade or '-' }}</td><td>{{ e.enrolled_at }}</td>
+  <td>{% if not e.grade %}
+    <form method="post" action="{{ url_for('main.drop', enrollment_id=e.id) }}" class="inline">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit">Drop</button>
+    </form>{% endif %}
+  </td>
+</tr>
+{% else %}<tr><td colspan="5">You are not enrolled in any course.</td></tr>{% endfor %}
+</table>
+{% endblock %}

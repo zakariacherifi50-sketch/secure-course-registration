@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Course Registration{% endblock %} - CRS</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <strong>Secure Course Registration</strong>
+  {% if g.user %}
+  <nav>
+    {% if g.user.role == 'student' %}
+      <a href="{{ url_for('main.courses') }}">Courses</a>
+      <a href="{{ url_for('main.my_enrollments') }}">My enrollments</a>
+    {% elif g.user.role == 'teacher' %}
+      <a href="{{ url_for('main.teach') }}">My courses</a>
+    {% elif g.user.role == 'admin' %}
+      <a href="{{ url_for('admin.users') }}">Users</a>
+      <a href="{{ url_for('admin.courses') }}">Courses</a>
+      <a href="{{ url_for('admin.audit_view') }}">Audit log</a>
+    {% endif %}
+    <a href="{{ url_for('auth.change_password') }}">Password</a>
+    <span class="who">{{ g.user.full_name }} ({{ g.user.role }})</span>
+    <form method="post" action="{{ url_for('auth.logout') }}" class="inline">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit">Log out</button>
+    </form>
+  </nav>
+  {% endif %}
+</header>
+<main>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}<p class="flash {{ cat }}">{{ msg }}</p>{% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer>Synthetic demo data only. WSB Secure Software Development project.</footer>
+</body>
+</html>

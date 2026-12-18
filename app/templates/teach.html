@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}My courses{% endblock %}
+{% block content %}
+<h1>Courses I teach</h1>
+<table>
+<tr><th>Code</th><th>Title</th><th>Enrolled</th><th></th></tr>
+{% for c in courses %}
+<tr><td>{{ c.code }}</td><td>{{ c.title }}</td><td>{{ c.enrolled }} / {{ c.capacity }}</td>
+<td><a href="{{ url_for('main.roster', course_id=c.id) }}">Roster &amp; grades</a></td></tr>
+{% else %}<tr><td colspan="4">You are not assigned to any course.</td></tr>{% endfor %}
+</table>
+{% endblock %}

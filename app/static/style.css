@@ -1,0 +1,19 @@
+body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:0;color:#1d2330;background:#f5f6f8}
+header{background:#1f3a5f;color:#fff;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+header a{color:#fff;margin-right:14px;text-decoration:none}
+header .who{margin:0 12px;opacity:.85}
+main{max-width:1100px;margin:24px auto;padding:0 24px}
+footer{text-align:center;color:#777;font-size:12px;padding:24px}
+table{border-collapse:collapse;width:100%;background:#fff;margin-top:16px}
+th,td{border-bottom:1px solid #e2e5ea;padding:8px;text-align:left;vertical-align:middle}
+table.small{font-size:12px}
+.card{background:#fff;padding:16px;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.08);display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:12px}
+label{display:flex;flex-direction:column;font-size:13px;gap:4px}
+input,select{padding:6px;border:1px solid #c5cad3;border-radius:4px}
+button{background:#1f3a5f;color:#fff;border:0;padding:7px 12px;border-radius:4px;cursor:pointer}
+form.inline{display:inline}
+.flash{padding:10px;border-radius:4px}
+.flash.error{background:#fde8e8;color:#8a1c1c}
+.flash.info{background:#e6f4ea;color:#1e5e2f}
+.muted{color:#666}
+.mono{font-family:Consolas,monospace;font-size:16px}

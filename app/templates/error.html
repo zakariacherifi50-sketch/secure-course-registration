@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h1>{{ code }} - {{ title }}</h1>
+<p>The request could not be completed. If you need help, quote reference <span class="mono">{{ request_id }}</span>.</p>
+<p><a href="{{ url_for('main.index') }}">Home</a></p>
+{% endblock %}

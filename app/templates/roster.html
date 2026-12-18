@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}Roster{% endblock %}
+{% block content %}
+<h1>{{ course.code }} - {{ course.title }}</h1>
+<table>
+<tr><th>Student</th><th>Username</th><th>Grade</th><th>Set grade</th></tr>
+{% for e in enrollments %}
+<tr><td>{{ e.full_name }}</td><td>{{ e.username }}</td><td>{{ e.grade or '-' }}</td>
+<td>
+  <form method="post" action="{{ url_for('main.set_grade', enrollment_id=e.id) }}" class="inline">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <select name="grade">{% for gr in grades %}<option value="{{ gr }}" {% if e.grade == gr %}selected{% endif %}>{{ gr }}</option>{% endfor %}</select>
+    <button type="submit">Save</button>
+  </form>
+</td></tr>
+{% else %}<tr><td colspan="4">No students enrolled.</td></tr>{% endfor %}
+</table>
+{% endblock %}
