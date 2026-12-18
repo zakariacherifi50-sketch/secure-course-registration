@@ -1,0 +1,13 @@
+# Gitleaks configuration: default ruleset + narrowly scoped allowlist.
+# Every allowlisted value below is a SYNTHETIC test-only value, never used outside tests.
+# Justification recorded in docs/05_security_testing.md (CI-produced results).
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Synthetic test fixtures (no real credentials)"
+regexes = [
+  '''test-only-secret-key-not-used-in-prod''',   # early conftest.py (commit 2ddc885), replaced by secrets.token_hex
+  '''test-only-audit-key''',
+  '''[A-Z][a-z]+-Synthetic-Pass-\d\d''',          # synthetic demo/test passwords
+]

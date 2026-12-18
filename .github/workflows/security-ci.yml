@@ -72,7 +72,7 @@ jobs:
         run: |
           mkdir -p reports
           docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.18.4 \
-            detect --source /repo --redact --report-format json --report-path /repo/reports/gitleaks.json --exit-code 1
+            detect --source /repo --config /repo/.gitleaks.toml --redact --report-format json --report-path /repo/reports/gitleaks.json --exit-code 1
       - uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882 # v4.4.3
         if: always()
         with: { name: gitleaks-report, path: reports/, retention-days: 90 }

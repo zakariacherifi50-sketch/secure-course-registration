@@ -1,3 +1,5 @@
+import secrets
+
 import pytest
 
 from app import create_app
@@ -19,8 +21,8 @@ def app(tmp_path, monkeypatch):
         "TESTING": True,
         "DATABASE": str(tmp_path / "test.sqlite3"),
         "SESSION_COOKIE_SECURE": False,
-        "SECRET_KEY": "test-only-secret-key-not-used-in-prod",
-        "AUDIT_HMAC_KEY": "test-only-audit-key",
+        "SECRET_KEY": secrets.token_hex(32),
+        "AUDIT_HMAC_KEY": secrets.token_hex(32),
     })
     with app.app_context():
         init_db()

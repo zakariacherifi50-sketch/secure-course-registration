@@ -50,12 +50,18 @@ def _load_config(app: Flask, test_config: dict | None) -> None:
 
 def create_app(test_config: dict | None = None) -> Flask:
     app = Flask(__name__, instance_relative_config=True)
-    os.makedirs(app.instance_path, exist_ok=True)
     _load_config(app, test_config)
+    db_dir = os.path.dirname(os.path.abspath(app.config["DATABASE"]))
+    os.makedirs(db_dir, exist_ok=True)  # only the data directory is written (read-only rootfs friendly)
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
 
     db.init_app(app)
+    # Behind a TLS reverse proxy: trust exactly N X-Forwarded-* hops (never more)
+    n_proxies = int(os.environ.get("TRUSTED_PROXY_COUNT", "0"))
+    if n_proxies > 0:
+        from werkzeug.middleware.proxy_fix import ProxyFix
+        app.wsgi_app = ProxyFix(app.wsgi_app, x_for=n_proxies, x_proto=n_proxies)
     app.jinja_env.globals["csrf_token"] = authz.csrf_token
 
     @app.before_request
