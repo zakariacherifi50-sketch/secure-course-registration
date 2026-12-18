@@ -127,8 +127,9 @@ def create_app(test_config: dict | None = None) -> Flask:
         app.logger.exception("Unhandled error request_id=%s", getattr(g, "request_id", "-"))
         try:
             audit.log_event("server.error", outcome="error", details={"type": type(e).__name__})
-        except Exception:  # never let logging failure leak details
-            pass
+        except Exception:  # never let audit failure leak details to the client
+            app.logger.warning("Audit logging of server error failed request_id=%s",
+                               getattr(g, "request_id", "-"), exc_info=True)
         return _err(500, "Internal error")
 
     return app

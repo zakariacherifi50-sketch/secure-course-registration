@@ -1,0 +1,16 @@
+                  
+                  
+┌────────────────┐
+│ 1 Code Finding │
+└────────────────┘
+                   
+    app/__init__.py
+    ❯❱ semgrep.crs-silent-exception
+          ❰❰ Blocking ❱❱
+          Exception swallowed silently - log it.
+                                                
+          128┆ try:
+          129┆     audit.log_event("server.error", outcome="error", details={"type": type(e).__name__})
+          130┆ except Exception:  # never let logging failure leak details
+          131┆     pass
+

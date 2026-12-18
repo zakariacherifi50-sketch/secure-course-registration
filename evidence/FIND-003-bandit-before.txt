@@ -1,0 +1,32 @@
+Run started:2026-12-18 10:52:47.262600+00:00
+
+Test results:
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/__init__.py:130:8
+129	            audit.log_event("server.error", outcome="error", details={"type": type(e).__name__})
+130	        except Exception:  # never let logging failure leak details
+131	            pass
+132	        return _err(500, "Internal error")
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 826
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 1
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 1
+Files skipped (0):

@@ -1,0 +1,50 @@
+rules:
+  - id: crs-route-without-access-declaration
+    message: Flask route has no @public or @roles(...) declaration; it will be denied by default, declare the access rule explicitly.
+    severity: WARNING
+    languages: [python]
+    patterns:
+      - pattern: |
+          @$BP.route(...)
+          def $F(...):
+              ...
+      - pattern-not: |
+          @$BP.route(...)
+          @public
+          def $F(...):
+              ...
+      - pattern-not: |
+          @$BP.route(...)
+          @roles(...)
+          def $F(...):
+              ...
+  - id: crs-sql-string-building
+    message: SQL built with string formatting - use parameterized queries.
+    severity: ERROR
+    languages: [python]
+    pattern-either:
+      - pattern: $DB.execute(f"...", ...)
+      - pattern: $DB.execute("..." % $X, ...)
+      - pattern: $DB.execute("..." + $X, ...)
+      - pattern: $DB.execute("...".format(...), ...)
+  - id: crs-unsafe-template
+    message: render_template_string / Markup bypass autoescaping.
+    severity: ERROR
+    languages: [python]
+    pattern-either:
+      - pattern: flask.render_template_string(...)
+      - pattern: markupsafe.Markup(...)
+  - id: crs-flask-debug
+    message: Flask debug mode must never be enabled.
+    severity: ERROR
+    languages: [python]
+    pattern: $APP.run(..., debug=True, ...)
+  - id: crs-silent-exception
+    message: Exception swallowed silently - log it.
+    severity: WARNING
+    languages: [python]
+    pattern: |
+      try:
+          ...
+      except Exception:
+          pass
