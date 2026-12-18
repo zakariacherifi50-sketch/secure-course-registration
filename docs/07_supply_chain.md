@@ -52,6 +52,8 @@
 **Decision:** Trivy blocks the pipeline only on HIGH/CRITICAL findings **that have a fix** (`--ignore-unfixed`). Unfixed Debian package CVEs in `python:3.13-slim-bookworm` are **deferred**: Dependabot (docker ecosystem) rebuilds onto patched base images weekly. Any explicit exception goes in `.trivyignore` with a reference, reason and **expiry date** (at most 30 days).
 **Justification:** most unfixed OS CVEs in slim images affect binaries the app never runs (reachability), and no fix exists to apply. Blocking on them would stop all releases without reducing risk. Fixable ones are always applied.
 
+**Applied in practice (FIND-010):** the first CI run found 18 fixable HIGH OS CVEs plus 5 in installer-bundled Python libraries. Under this policy they were fixed immediately (security upgrade at build time, installer removed from the runtime image), not deferred. The `.trivyignore` file is still empty.
+
 ### DEP-004 — Controlled use of third-party CI actions and tools
 **Decision:** every GitHub Action is pinned to a full **commit SHA** (with the version in a comment), not a mutable tag. Scanner tools run from version-pinned container images (`zricethezav/gitleaks:v8.18.4`, `aquasec/trivy:0.58.1`, `ghcr.io/zaproxy/zaproxy:2.15.0`). Wrapper actions such as `trivy-action` are not used.
 **Justification:** mutable tags of popular actions have been hijacked in real supply-chain attacks, so pinning by SHA ensures the code that runs is the code that was reviewed. Dependabot (github-actions ecosystem) proposes SHA updates as reviewable PRs.

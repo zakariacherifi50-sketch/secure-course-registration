@@ -1,0 +1,42 @@
+│ Scan Status │
+└─────────────┘
+  Scanning 23 files tracked by git with 156 Code rules:
+  Scanning 9 files with 156 python rules.
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 1 (1 blocking)
+ • Rules run: 156
+ • Targets scanned: 9
+ • Parsed lines: ~100.0%
+ • Scan was limited to files tracked by git
+ • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+Ran 156 rules on 9 files: 1 finding.
+│ Scan Status │
+└─────────────┘
+  Scanning 23 files tracked by git with 156 Code rules:
+  Scanning 9 files with 156 python rules.
+┌────────────────┐
+│ 1 Code Finding │
+└────────────────┘
+    app/authz.py
+   ❯❯❱ python.flask.security.injection.nan-injection.nan-injection
+          ❰❰ Blocking ❱❱
+          Found user input going directly into typecast for bool(), float(), or complex(). This allows an     
+          attacker to inject Python's not-a-number (NaN) into the typecast. This results in undefind behavior,
+          particularly when doing comparisons. Either cast to a different type, or add a guard checking for   
+          all capitalizations of the string 'nan'.                                                            
+          Details: https://sg.run/e598                                                                        
+          116┆ return bool(sent) and bool(expected) and hmac.compare_digest(sent, expected)
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 1 (1 blocking)
+ • Rules run: 156
+ • Targets scanned: 9
+ • Parsed lines: ~100.0%
+ • Scan was limited to files tracked by git
+ • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+Ran 156 rules on 9 files: 1 finding.

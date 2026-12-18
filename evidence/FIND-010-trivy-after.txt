@@ -1,0 +1,23 @@
+Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [395 kB]
+Get:1 http://deb.debian.org/debian-security bookworm-security/main amd64 bsdutils amd64 1:2.38.1-5+deb12u4 [94.8 kB]
+Get:2 http://deb.debian.org/debian-security bookworm-security/main amd64 login amd64 1:4.13.1+dfsg1-0+deb12u1 [615 kB]
+Get:3 http://deb.debian.org/debian-security bookworm-security/main amd64 libc6 amd64 2.36-9+deb12u15 [2757 kB]
+Get:4 http://deb.debian.org/debian-security bookworm-security/main amd64 libsmartcols1 amd64 2.38.1-5+deb12u4 [107 kB]
+Get:5 http://deb.debian.org/debian-security bookworm-security/main amd64 util-linux-extra amd64 2.38.1-5+deb12u4 [111 kB]
+Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 util-linux amd64 2.38.1-5+deb12u4 [1177 kB]
+Get:7 http://deb.debian.org/debian-security bookworm-security/main amd64 libc-bin amd64 2.36-9+deb12u15 [610 kB]
+Get:8 http://deb.debian.org/debian-security bookworm-security/main amd64 libpam0g amd64 1.5.2-6+deb12u3 [92.4 kB]
+Get:9 http://deb.debian.org/debian-security bookworm-security/main amd64 libpam-modules-bin amd64 1.5.2-6+deb12u3 [76.0 kB]
+Get:10 http://deb.debian.org/debian-security bookworm-security/main amd64 libpam-modules amd64 1.5.2-6+deb12u3 [293 kB]
+Get:11 http://deb.debian.org/debian-security bookworm-security/main amd64 mount amd64 2.38.1-5+deb12u4 [135 kB]
+Get:12 http://deb.debian.org/debian-security bookworm-security/main amd64 libpam-runtime all 1.5.2-6+deb12u3 [161 kB]
+Get:13 http://deb.debian.org/debian-security bookworm-security/main amd64 passwd amd64 1:4.13.1+dfsg1-0+deb12u1 [970 kB]
+Get:14 http://deb.debian.org/debian-security bookworm-security/main amd64 libblkid1 amd64 2.38.1-5+deb12u4 [148 kB]
+Get:15 http://deb.debian.org/debian-security bookworm-security/main amd64 libmount1 amd64 2.38.1-5+deb12u4 [166 kB]
+Get:16 http://deb.debian.org/debian-security bookworm-security/main amd64 libuuid1 amd64 2.38.1-5+deb12u4 [29.1 kB]
+Get:17 http://deb.debian.org/debian-security bookworm-security/main amd64 libzstd1 amd64 1.5.4+dfsg2-5+deb12u1 [290 kB]
+Get:18 http://deb.debian.org/debian-security bookworm-security/main amd64 zlib1g amd64 1:1.2.13.dfsg-1+deb12u1 [86.9 kB]
+[36;1m  image --ignorefile /w/.trivyignore --ignore-unfixed --severity CRITICAL,HIGH --exit-code 1 crs:14f561fa952362315aebcf1999ce1eb4fc2d14c6[0m
+crs:14f561fa952362315aebcf1999ce1eb4fc2d14c6 (debian 12.15)
+Total: 0 (HIGH: 0, CRITICAL: 0)

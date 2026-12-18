@@ -18,7 +18,7 @@ CRS is a web application for university course enrollment and grading with three
 * 17 security requirements, each with acceptance criteria, a verification method and traceability to threats, code and tests.
 * A STRIDE threat model of 20 project-specific threats. 13 were rated High before mitigation and none remain High after.
 * 65 automated tests, including 24 negative authorization tests and property-based fuzzing with Hypothesis.
-* 9 findings triaged: 3 confirmed issues fixed with before/after evidence and regression tests, 1 mitigated in design, 3 deferred with deadlines, 1 accepted, 1 informational.
+* 11 findings triaged: 4 confirmed issues fixed with before/after evidence and regression tests (one found by the CI container scan), 1 mitigated in design, 1 false positive, 3 deferred with deadlines, 1 accepted, 1 informational. The final CI run is fully green: 65 tests, Gitleaks clean, pip-audit clean, Trivy 0 HIGH/CRITICAL, ZAP 0 FAIL.
 * 12 locked dependencies with hashes, a CycloneDX 1.6 SBOM, and 4 documented dependency-risk decisions. pip-audit reports no known vulnerabilities.
 
 **Release recommendation:** **Conditional GO** for a controlled pilot (one faculty, synthetic or limited data), subject to the conditions in §15. The most important open items are MFA for administrators (R-02) and audit-log truncation detection (R-04).
@@ -134,8 +134,10 @@ Ethics: only local or CI-ephemeral instances with synthetic accounts were tested
 | FIND-007 | Audit-log tail truncation undetected | Design review | Medium | Deferred |
 | FIND-008 | SCA: no known vulnerable dependencies | pip-audit | – | Informational |
 | FIND-009 | No MFA for privileged accounts | Requirements | Medium | Deferred |
+| FIND-010 | 23 HIGH CVEs in container base image and bundled installer libraries | **Trivy in CI** | High | Confirmed → fixed |
+| FIND-011 | Semgrep `nan-injection` on CSRF token check | Semgrep in CI | – | False positive |
 
-No false positives were recorded. Note on honesty: FIND-001 was deliberately placed in the first prototype to demonstrate the full remediation workflow (section 10.3), and it is labelled as such in the register.
+The CI pipeline itself found FIND-010 and FIND-011 on its first run, which shows the automated gates working. ZAP reported 0 FAIL and 4 informational warnings (docs/05). Note on honesty: FIND-001 was deliberately placed in the first prototype to demonstrate the full remediation workflow (section 10.3), and it is labelled as such in the register.
 
 ## 10. Remediation performed
 **FIND-001 (IDOR) — full section 10.3 evidence**
@@ -149,6 +151,10 @@ No false positives were recorded. Note on honesty: FIND-001 was deliberately pla
 **FIND-003:** commit `9aa3626` logs the failure at WARNING with the request id. Bandit reports "No issues identified" and Semgrep 0 findings (`evidence/FIND-003-*-after.txt`). Both tools block in CI.
 
 **FIND-004:** commit `59f3dbb` adds `gunicorn.conf.py`, which hides the banner and adds request limits. The header changed from `Server: gunicorn` to `Server: undisclosed`, and a regression test was added.
+
+**FIND-010:** the first CI run was blocked by Trivy (23 HIGH findings, all with fixes available). Commit `14f561f` applies Debian security updates at build time and removes pip, setuptools and wheel from the runtime image. The next run reported `Total: 0 (HIGH: 0, CRITICAL: 0)`. The blocking Trivy job and Dependabot's docker updates prevent recurrence.
+
+**FIND-011:** Semgrep's `nan-injection` rule matched `bool(sent)` in the CSRF check. Manual analysis showed it cannot be exploited, because a string's truthiness is not a numeric cast and the token still has to match the secret. It is classified as a false positive. The line was rewritten as an explicit emptiness check instead of being suppressed.
 
 **FIND-002:** `csv_safe()` was applied to every exported cell before the first release. A unit test and a Hypothesis property test cover it.
 
@@ -209,7 +215,8 @@ Branch protection, CODEOWNERS review and GitHub secret-scanning push protection 
 ## 16. Lessons learned
 * **Role checks are not authorization.** FIND-001 passed every role-based test yet let any student delete any enrollment. Object-level policy has to be designed as its own layer, and only negative tests written from the attacker's point of view caught it.
 * **Deny by default pays off immediately.** One central gate made it impossible to ship an endpoint without an explicit access rule, and it was easy to test.
-* **Tools and humans find different things.** SAST found the silent exception (FIND-003). A simple manual header check found the Gunicorn banner, which Flask's own header code could not remove (FIND-004). The design review found the CSV issue. No single technique would have found all of them.
+* **The pipeline earns its place on the first run.** Trivy blocked the very first CI run with 23 fixable HIGH CVEs in the base image (FIND-010), which local testing could not have shown.
+* **Tools and humans find different things.** SAST found the silent exception (FIND-003), and also a false positive (FIND-011) that needed human analysis. A simple manual header check found the Gunicorn banner, which Flask's own header code could not remove (FIND-004). The design review found the CSV issue. No single technique would have found all of them.
 * **Supply-chain security is mostly about decisions.** pip-audit was clean, yet the useful work was in the choices: version floors, fewer dependencies, and pinning actions by SHA.
 * **Honest limitations are part of assurance.** Recording deferred and accepted risks with owners and deadlines gives a decision-maker more than a "zero findings" claim.
 * **AI-assisted development needs verification.** Generated code was tested, scanned and reviewed like any other third-party code (`docs/09_ai_disclosure.md`).

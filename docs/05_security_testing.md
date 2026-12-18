@@ -126,15 +126,42 @@ pip-audit on all 12 locked packages: **no known vulnerabilities** (`evidence/pip
 ### FIND-009 — No MFA for privileged accounts
 Design only (docs/03 §5.3). **Deferred remediation**, residual risk R-02.
 
+### FIND-010 — Outdated OS packages and installer libraries in the container image
+| Field | Value |
+|---|---|
+| Source | **Trivy 0.58.1 image scan in CI** (first pipeline run, commit `a4e55c6`), which blocked the pipeline |
+| Component | Docker image based on `python:3.13-slim-bookworm` |
+| Description | 18 HIGH OS findings with fixes available (util-linux CVE-2026-53613, glibc CVE-2026-136270, linux-pam CVE-2025-6020, shadow-utils CVE-2026-150246, zstd CVE-2026-124851, zlib CVE-2026-85091) plus 5 HIGH in Python libraries present only because of the bundled installer (msgpack CVE-2026-114613 / GHSA-6v7p-g79w-8964, setuptools CVE-2025-47273, urllib3 CVE-2026-97687 / CVE-2026-97689) |
+| Evidence | `evidence/FIND-010-trivy-before.txt` |
+| Impact / exploitability | Mostly local privilege escalation or DoS in binaries the app does not invoke (low reachability), but a container breakout chain could use them; the installer libraries are not used by the app at runtime |
+| Severity | High (scanner), effective Medium (reachability) |
+| Root cause | The base image tag lags behind Debian security updates; the runtime image kept build-time tools (pip, setuptools) it does not need |
+| Remediation | Commit `14f561f`: `apt-get upgrade` of security updates during the build, then `pip uninstall pip setuptools wheel` from the runtime image (minimal attack surface) |
+| Retest | Second CI run: Trivy `Total: 0 (HIGH: 0, CRITICAL: 0)` (`evidence/FIND-010-trivy-after.txt`) |
+| Regression | The blocking Trivy job runs on every push; Dependabot (docker) proposes newer base images weekly |
+| Status | **Confirmed vulnerability → fixed and verified** (see DEP-003) |
+
+### FIND-011 — Semgrep `nan-injection` on CSRF comparison
+| Field | Value |
+|---|---|
+| Source | Semgrep community rule `python.flask.security.injection.nan-injection` in CI (`evidence/FIND-011-semgrep-ci-before.txt`) |
+| Component | `app/authz.py: _csrf_ok()` |
+| Analysis (manual verification) | The rule targets `float()/complex()/bool()` casts of user input used in numeric comparisons. Here `bool(sent)` only tests that a **string** is non-empty; `bool("nan")` is simply `True` and the value must still equal the secret token in `hmac.compare_digest`. No NaN value can bypass the check |
+| Classification | **False positive** |
+| Action | The line was rewritten as an explicit emptiness check (`if not sent or not expected: return False`), which is clearer and leaves no rule suppression; CSRF tests (`test_post_without_csrf_token_rejected`, `test_post_with_wrong_csrf_token_rejected`) still pass |
+
+### DAST result (ZAP baseline, CI)
+`evidence/zap-baseline-summary.txt`: **FAIL 0, WARN 4, PASS 62**. Warnings triaged: 10111 *Authentication Request Identified* and 10112 *Session Management Response Identified* are informational detections; 10116 *ZAP is Out of Date* concerns the scanner image (pinned on purpose, DEP-004); 90033 *Loosely Scoped Cookie* is a **false positive**: the session cookie has no `Domain` attribute, which makes it host-only (the strictest scope). Classified as informational / false positive.
+
 ### CI-produced results
 The `sast`, `secrets`, `container` and `dast` jobs produce the Semgrep community-rule, Gitleaks, Trivy and ZAP reports at each run. New material findings from those runs are added here using the same template. Each suppression goes in `.zap-rules.tsv` or `.trivyignore` and needs a written justification and an expiry date. Current suppressions: ZAP 10049 (informational cache notice, caused by the intentional `Cache-Control: no-store`); `.gitleaks.toml` allowlists only the synthetic test values (`*-Synthetic-Pass-NN` and two early test-only key strings in commit `2ddc885`, later replaced by random keys). None of these is a real credential.
 
 ## 5. Summary
 | Classification | Count | IDs |
 |---|---|---|
-| Confirmed → fixed and retested | 3 | FIND-001, 003, 004 |
+| Confirmed → fixed and retested | 4 | FIND-001, 003, 004, 010 |
 | Mitigated risk | 1 | FIND-002 |
 | Deferred remediation | 3 | FIND-005, 007, 009 |
 | Accepted risk | 1 | FIND-006 |
 | Informational | 1 | FIND-008 |
-| False positive | 0 | – |
+| False positive | 2 | FIND-011, ZAP 90033 |

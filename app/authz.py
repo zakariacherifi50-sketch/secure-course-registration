@@ -113,7 +113,9 @@ def csrf_token() -> str:
 def _csrf_ok() -> bool:
     sent = request.form.get("csrf_token", "") or request.headers.get("X-CSRF-Token", "")
     expected = session.get("csrf", "")
-    return bool(sent) and bool(expected) and hmac.compare_digest(sent, expected)
+    if not sent or not expected:  # FIND-011 (Semgrep false positive): plain emptiness check
+        return False
+    return hmac.compare_digest(sent, expected)
 
 
 # ---------- the gate ----------
